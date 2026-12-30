@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+\title{Optimisation de tournées d'enlèvement réelles (LaDe)\\ par NRPA et GNRPA}
+\author{Wissem Bahrouni\\ \small Master Artificial Intelligence, Data \& Agentics -- Université Paris Dauphine\\ \small Projet du cours Monte Carlo Search}
+\date{Décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Avec la même information que le livreur réel, GNRPA parcourt 21,9\,\% de kilomètres de moins que lui, sans aucun retard, sur 36 tournées réelles de Jilin. Ce projet applique les algorithmes de recherche Monte Carlo du cours (NRPA, GNRPA) à un problème logistique réel : l'ordonnancement des enlèvements de colis d'un livreur, avec fenêtres de temps et commandes qui arrivent pendant la journée. Les données viennent de LaDe-P, le jeu de données ouvert de Cainiao (ville de Jilin, 261\,801 commandes) ; le modèle de temps est calibré sur les trajets réels et validé en rejouant les tournées des livreurs. En information parfaite, GNRPA avec redémarrages et recherche locale finit à 2,8\,\% de la référence OR-Tools, avec 44\,\% de kilomètres en moins que le livreur. Sans biais, NRPA ne respecte toutes les fenêtres que sur 44\,\% des tournées ; avec un biais à trois termes (distance, échéance, attente), GNRPA les respecte sur 100\,\%. En version dynamique, GNRPA avec mémoire égale OR-Tools pour environ cinq fois moins de calcul. Environ la moitié du gain théorique vient de la connaissance des commandes futures.
+\end{abstract}
+
+\section{Introduction}
+Le dernier kilomètre est le maillon le plus coûteux de la logistique colis : chaque livreur enchaîne des dizaines d'arrêts par jour, sous des contraintes de créneaux. Choisir l'ordre de passage est un problème de voyageur de commerce avec fenêtres de temps (TSPTW), NP-difficile.
+
+Le cours présente NRPA comme l'un des meilleurs algorithmes connus sur le TSPTW (Cazenave et Teytaud, 2012), et GNRPA comme sa généralisation avec un biais heuristique. Ce projet teste cette affirmation sur des données réelles plutôt que sur les instances académiques de Solomon : les tournées d'enlèvement de colis de Cainiao à Jilin, où l'on connaît aussi l'ordre réellement suivi par chaque livreur.
+
+Les contributions sont les suivantes :
+\begin{enumerate}
+  \item une modélisation du problème à partir de LaDe-P, calibrée et validée sur les trajets réels des livreurs ;
+  \item une implémentation compilée (numba) de NRPA et GNRPA, comparée au livreur réel, à des heuristiques et à OR-Tools ;
+  \item une étude d'ablation du biais de GNRPA, qui montre que ses trois termes sont complémentaires ;
+  \item une version dynamique, où le livreur ne découvre les commandes qu'au fil de la journée, avec une variante de GNRPA qui réutilise le plan précédent (mémoire), dans l'esprit de PPAF.
+\end{enumerate}
+
+\section{Données et modélisation}
+Le modèle de temps rejoue les tournées réelles avec 0,17\,\% de passages en retard, contre 0,2\,\% observés : il est assez fidèle pour comparer des tournées.
+
+\subsection{Le jeu de données LaDe-P}
+LaDe-P\footnote{\url{https://huggingface.co/datasets/Cainiao-AI/LaDe-P}} contient les enlèvements de colis de plusieurs villes chinoises. Le sous-ensemble de Jilin compte 261\,801 commandes, 665 livreurs et 184 jours. Chaque commande donne la position du client (\texttt{lng}, \texttt{lat}), sa fenêtre de temps (\texttt{time\_window\_start}, \texttt{time\_window\_end}), l'heure à laquelle la commande est connue (\texttt{accept\_time}), la position GPS du livreur à ce moment et l'heure réelle d'enlèvement (\texttt{pickup\_time}).
+
+Trois constats tirés des données orientent la modélisation :
+\begin{itemize}
+  \item les fenêtres sont presque toutes des créneaux de 2 heures (9\,h--11\,h, 11\,h--13\,h, etc.) ;
+  \item les livreurs passent souvent en avance (29\,\% des enlèvements avant le début du créneau), presque jamais en retard (0,2\,\%) ;
+  \item les commandes arrivent pendant la journée, en médiane 65 minutes avant le début de leur créneau.
+\end{itemize}
+
+\subsection{Nettoyage et instances}
+On garde les commandes dont l'acceptation, la fenêtre et l'enlèvement tombent le même jour, avec des coordonnées dans la zone de Jilin : 246\,225 commandes (94,1\,\%). Les commandes d'une même adresse (arrondie à environ 10\,m) et du même créneau forment un seul arrêt.
+
+Une instance est la journée d'un livreur. On garde les journées de 10 à 60 arrêts (8\,832 journées), puis on en tire 36 au hasard (graine fixe), en trois classes de 12 (tableau~\ref{tab:classes}).
+
+\begin{table}[H]
+\centering
+\caption{Les trois classes du banc d'essai.}
+\label{tab:classes}
+\begin{tabular}{lccc}
+\toprule
+Classe & Arrêts & Arrêts (moyenne) & Commandes (moyenne)\\
+\midrule
+Petites (S) & 12 à 20 & 15,8 & 15,9\\
+Moyennes (M) & 22 à 34 & 27,9 & 28,2\\
+Grandes (L) & 36 à 50 & 41,3 & 41,7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Contraintes et objectif}
+\begin{itemize}
+  \item \textbf{Départ et retour} : l'agence du livreur, estimée par la position médiane de son GPS quand il accepte des commandes. La tournée part à l'heure réelle du premier enlèvement, moins le trajet depuis l'agence, et revient à l'agence.
+  \item \textbf{Disponibilité} : un arrêt ne peut pas être servi avant que sa dernière commande soit connue (\texttt{accept\_time}) ; si le livreur arrive avant, il attend.
+  \item \textbf{Échéance} : servir un arrêt après la fin de son créneau compte comme un retard. Passer avant le début du créneau est permis, comme le font les vrais livreurs.
+  \item \textbf{Objectif lexicographique} : d'abord le nombre de retards, ensuite les kilomètres parcourus. Le score maximisé est
+  \begin{equation}
+    \text{score} = -(1000 \times \text{retards} + \text{km}).
+  \end{equation}
+  Une tournée faisant bien moins de 1000\,km, un retard pèse toujours plus que n'importe quelle distance.
+\end{itemize}
+
+\subsection{Calibrage et validation du modèle de temps}
+Le temps de trajet vaut la distance à vol d'oiseau (formule de haversine) divisée par 12\,km/h, plus 6 minutes de service par arrêt. Ces deux valeurs viennent d'une régression sur environ 192\,000 trajets réels entre deux enlèvements consécutifs : le temps médian croît d'environ 5 minutes par kilomètre, à partir de 7 à 8 minutes pour les arrêts très proches.
+
+Pour valider le modèle, on rejoue l'ordre réel de 500 journées tirées au hasard : le modèle prédit 0,17\,\% de passages en retard, contre 0,2\,\% dans les données. L'ordre réel du livreur, évalué dans ce même modèle, sert donc de référence principale.
+
+\section{Méthodes}
+Toutes les méthodes optimisent le même score lexicographique ; la recherche Monte Carlo est portée par GNRPA, une politique softmax adaptée vers la meilleure tournée et biaisée par la connaissance du domaine.
+
+\subsection{Formulation à un joueur}
+Une tournée se construit coup par coup, comme une partie à un joueur. L'état est la tournée partielle (arrêts déjà visités, position et heure courantes) ; un coup choisit l'arrêt suivant parmi ceux qui restent ; la partie se termine quand tous les arrêts sont visités. Le code d'un coup, qui porte un poids de la politique, est la paire (arrêt courant, arrêt suivant).
+
+\subsection{NRPA}
+NRPA (Nested Rollout Policy Adaptation, Rosin 2011) reprend l'idée de NMCS (des niveaux imbriqués et la mémorisation de la meilleure séquence), mais remplace les playouts uniformes par une politique apprise. Un playout tire chaque coup selon une loi softmax sur les poids :
+\begin{equation}
+  P(a \mid s) = \frac{\exp(w_a)}{\sum_{b \in \mathrm{coups}(s)} \exp(w_b)}.
+\end{equation}
+Au niveau 1, on enchaîne $N$ playouts ; après chacun, la politique est adaptée vers la meilleure tournée trouvée. Pour chaque état de cette tournée, le coup joué gagne $\alpha$ et chaque coup possible perd $\alpha$ fois sa probabilité :
+\begin{equation}
+  w_{a^*} \leftarrow w_{a^*} + \alpha, \qquad w_b \leftarrow w_b - \alpha\, P(b \mid s) \quad \forall b \in \mathrm{coups}(s).
+\end{equation}
+Au niveau $n$, chacune des $N$ itérations lance un niveau $n-1$ avec une copie de la politique courante, garde la meilleure tournée, puis adapte. Ici $N = 100$ et $\alpha = 1$, les valeurs du cours.
+
+\subsection{GNRPA et le biais à trois termes}
+GNRPA (Cazenave 2020) ajoute un biais $\beta$ aux poids : $P(a \mid s) \propto \exp(w_a + \beta(s,a))$. Le biais dépend de l'état, en particulier de l'heure courante, et l'adaptation utilise les mêmes probabilités biaisées. Pour un coup de l'arrêt courant $i$ vers un arrêt $j$, avec une arrivée prévue à l'heure $t_j$ et une fin de créneau $b_j$ :
+\begin{equation}
+  \beta(s, j) = -k_{\mathrm{dist}}\, d_{ij} - k_{\mathrm{éch}}\, \frac{b_j - t_j}{60} - k_{\mathrm{att}}\, \frac{\mathrm{attente}_j}{60}.
+\end{equation}
+\begin{itemize}
+  \item \textbf{Distance} ($d_{ij}$ en km) : favorise les arrêts proches.
+  \item \textbf{Échéance} (marge en minutes avant la fin du créneau) : favorise les arrêts urgents. Un arrêt déjà impossible à servir à temps reçoit une marge très grande : il est en retard quoi qu'il arrive et ne doit plus passer devant les autres.
+  \item \textbf{Attente} (minutes à attendre qu'une commande soit passée) : évite de se rendre chez un client qui n'a pas encore commandé alors que d'autres arrêts sont disponibles. Ce terme est propre à ces données, où les commandes arrivent pendant la journée.
+\end{itemize}
+Les poids retenus, $k_{\mathrm{dist}} = 3$, $k_{\mathrm{éch}} = 1$ et $k_{\mathrm{att}} = 3$, ont été réglés par recherche sur grille sur 6 tournées hors du banc d'essai.
+
+\subsection{Redémarrages et recherche locale}
+\begin{itemize}
+  \item \textbf{GNRPA 10\,s} : des exécutions indépendantes de GNRPA niveau 2 sont relancées jusqu'à épuisement d'un budget de 10 secondes, et la meilleure tournée est gardée. C'est le même budget qu'OR-Tools. Le niveau 3 a été écarté : plus de 100 secondes par tournée avec $N = 100$.
+  \item \textbf{Recherche locale} : la meilleure tournée de GNRPA est polie par 2-opt (inversion d'un segment) et or-opt (déplacement d'un segment de 1 à 3 arrêts), en première amélioration, jusqu'à un optimum local du score. Cette extension est rapportée à part pour isoler l'apport de la recherche Monte Carlo.
+\end{itemize}
+
+\subsection{Références}
+\begin{itemize}
+  \item \textbf{Livreur réel} : l'ordre dans lequel le livreur a réellement servi ses arrêts, rejoué dans le modèle.
+  \item \textbf{Plus proche voisin} : toujours l'arrêt le plus proche, sans regarder le temps.
+  \item \textbf{Échéance la plus proche} : tri par fin de créneau.
+  \item \textbf{Plus proche voisin temporel} : le plus proche parmi les arrêts déjà disponibles, en servant d'abord ceux dont l'échéance est à moins de 30 minutes.
+  \item \textbf{OR-Tools 10\,s} : le solveur de routage de Google avec une dimension temps (fenêtre de service [disponibilité, échéance], échéance souple fortement pénalisée), première solution \texttt{PATH\_CHEAPEST\_ARC} puis Guided Local Search pendant 10 secondes. C'est la référence forte.
+\end{itemize}
+NMCS, vu en cours, n'a pas été inclus dans le banc d'essai : son coût croît très vite avec le nombre d'arrêts, et NRPA le domine sur le TSPTW selon le cours.
+
+\section{Protocole expérimental}
+Chaque méthode est évaluée sur les mêmes 36 tournées, dans le même modèle de temps, avec plusieurs graines pour les méthodes aléatoires.
+\begin{itemize}
+  \item \textbf{Réglage hors banc d'essai} : les poids du biais sont choisis sur 6 autres tournées de 25 à 50 arrêts, pour ne pas sur-ajuster les résultats.
+  \item \textbf{Graines} : 3 graines pour chaque configuration de GNRPA niveau 2, 2 graines pour GNRPA 10\,s ; les résultats d'une tournée sont la moyenne sur ses graines. L'écart-type entre graines est de 0,30\,km pour GNRPA niveau 2 et de 0,09\,km pour GNRPA 10\,s avec recherche locale.
+  \item \textbf{Métriques} : nombre de retards, part des tournées sans retard, kilomètres, gain par rapport au livreur ($1 - \text{km}/\text{km}_{\text{livreur}}$, moyenné sur les tournées), écart à OR-Tools ($\text{km}/\text{km}_{\text{OR-Tools}} - 1$) et temps de calcul.
+  \item \textbf{Matériel} : 2 cœurs CPU, sans GPU ; Python 3 avec numba pour les playouts et l'adaptation, OR-Tools 9.
+\end{itemize}
+
+\section{Résultats en information parfaite}
+Quand toutes les commandes de la journée sont connues dès le départ, GNRPA avec redémarrages et recherche locale parcourt 6,40\,km en moyenne, à 2,8\,\% des 6,24\,km d'OR-Tools, sans aucun retard (tableau~\ref{tab:statique}). Le livreur réel parcourt 12,03\,km.
+
+\begin{table}[H]
+\centering
+\caption{Information parfaite : moyennes sur les 36 tournées.}
+\label{tab:statique}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Méthode & Retards & \shortstack{Sans\\retard} & km & \shortstack{Gain vs\\livreur} & \shortstack{Écart vs\\OR-Tools} & \shortstack{Temps\\(s)}\\
+\midrule
+Livreur réel & 0 & 100\,\% & 12,03 & -- & +89,4\,\% & --\\
+Plus proche voisin & 19,03 & 0\,\% & 4,94 & 54,9\,\% & $-17{,}3$\,\% & 0\\
+Échéance la plus proche & 0,11 & 94\,\% & 15,59 & $-31{,}1$\,\% & +147,5\,\% & 0\\
+Plus proche voisin temporel & 0,22 & 89\,\% & 9,55 & 18,9\,\% & +50,5\,\% & 0\\
+NRPA niveau 2 (sans biais) & 2,07 & 44\,\% & 11,03 & 11,4\,\% & +66,8\,\% & 1,0\\
+GNRPA niveau 2 & 0 & 100\,\% & 7,35 & 35,9\,\% & +19,2\,\% & 1,4\\
+GNRPA 10\,s & 0 & 100\,\% & 6,87 & 40,4\,\% & +10,4\,\% & 10,7\\
+GNRPA 10\,s + recherche locale & 0 & 100\,\% & \textbf{6,40} & \textbf{44,2\,\%} & \textbf{+2,8\,\%} & 10,7\\
+OR-Tools 10\,s & 0 & 100\,\% & 6,24 & 45,6\,\% & 0 & 10,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le plus proche voisin pur est très court mais irréaliste : il ignore le temps et cumule 19 retards par tournée. Toutes les méthodes à zéro retard parcourent plus de kilomètres que lui, car respecter les créneaux impose des détours.
+
+\subsection{Effet de la taille et du budget}
+L'écart à OR-Tools de GNRPA 10\,s avec recherche locale reste stable selon la taille : 2,2\,\% sur les petites tournées, 3,5\,\% sur les moyennes, 2,7\,\% sur les grandes. Le gain par rapport au livreur augmente avec la taille (36,7\,\%, 46,5\,\% puis 49,3\,\%) : plus une tournée est longue, plus l'ordre choisi à la main s'éloigne de l'optimum.
+
+Chaque étape apporte une amélioration nette : un seul GNRPA niveau 2 (1,4\,s) finit à 19\,\% d'OR-Tools, les redémarrages sur 10\,s ramènent l'écart à 10\,\%, et la recherche locale finale à 2,8\,\%. Tournée par tournée, GNRPA avec recherche locale fait mieux qu'OR-Tools sur 1 tournée, aussi bien sur 8 et moins bien sur 27.
+
+\subsection{Ablation du biais}
+Aucun terme du biais ne suffit seul ; les trois ensemble donnent à la fois zéro retard sur toutes les tournées et la distance la plus courte (figure~\ref{fig:ablation}, GNRPA niveau 2, 3 graines $\times$ 36 tournées). La distance seule raccourcit la tournée mais sacrifie les créneaux ; l'échéance seule évite les retards sans raccourcir la tournée ; l'attente seule fait déjà beaucoup, ce qui confirme que l'arrivée des commandes pendant la journée est la structure centrale de ces données.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_ablation.png}
+\caption{Ablation du biais GNRPA : part des tournées sans retard (à gauche) et kilomètres par tournée (à droite).}
+\label{fig:ablation}
+\end{figure}
+
+C'est le message des politiques sélectives et de GNRPA vus en cours : une connaissance du domaine simple, mise dans la politique, change complètement l'efficacité de la recherche.
+
+\section{Version dynamique}
+Avec la même information que le livreur, GNRPA avec mémoire parcourt 21,9\,\% de kilomètres de moins que lui, sans retard, et égale OR-Tools pour environ cinq fois moins de calcul.
+
+\subsection{Pourquoi une version dynamique}
+En information parfaite, les algorithmes connaissent dès le matin l'heure d'arrivée de toutes les commandes, alors que le livreur les découvre au fil de la journée. Le gain de 44\,\% est donc un maximum théorique. Pour une comparaison juste, il faut donner aux algorithmes la même information que le livreur.
+
+\subsection{Le simulateur}
+La journée est simulée événement par événement :
+\begin{enumerate}
+  \item le livreur part de l'agence à la même heure que le livreur réel ;
+  \item après chaque arrêt, il regarde les commandes connues à cette heure ;
+  \item s'il en est arrivé de nouvelles depuis le dernier plan, il replanifie la suite de sa tournée depuis sa position et l'heure actuelles ;
+  \item il se rend à l'arrêt suivant du plan ; s'il n'a plus rien à faire, il attend sur place la prochaine commande ;
+  \item en fin de journée, il rentre à l'agence.
+\end{enumerate}
+Il y a en moyenne 15 replanifications par journée. Quatre planificateurs sont comparés : le plus proche voisin en ligne, OR-Tools (1\,s par replanification), GNRPA niveau 2 relancé de zéro, et GNRPA avec mémoire. Les deux GNRPA finissent chaque plan par la recherche locale.
+
+\textbf{GNRPA avec mémoire} reprend l'idée de PPAF : réutiliser ce qui a été appris au pas précédent. Le plan précédent, complété par les nouvelles commandes placées en fin puis amélioré par recherche locale, sert à amorcer la politique (une adaptation sur ce plan) avant de lancer GNRPA. On garde le meilleur du plan amorcé et de la tournée trouvée par GNRPA : la mémorisation de la meilleure séquence, comme dans NMCS et NRPA.
+
+\textbf{Plan ouvert} : chaque replanification optimise une tournée qui ne revient pas à l'agence, puisque d'autres commandes arriveront. Imposer le retour à chaque plan ramène le livreur vers l'agence trop tôt : le plan ouvert donne 21,9\,\% de gain, contre 20,4\,\% pour le plan fermé (GNRPA avec mémoire).
+
+\subsection{Résultats}
+\begin{table}[H]
+\centering
+\caption{Version dynamique (plan ouvert) : moyennes sur les 36 tournées.}
+\label{tab:dynamique}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Planificateur & Retards & \shortstack{Sans\\retard} & km & \shortstack{Gain vs\\livreur} & \shortstack{Calcul par\\journée (s)}\\
+\midrule
+Livreur réel & 0 & 100\,\% & 12,03 & -- & --\\
+Plus proche voisin en ligne & 0,19 & 89\,\% & 9,58 & 19,0\,\% & 0\\
+GNRPA sans mémoire & 0 & 100\,\% & 9,35 & 20,8\,\% & 1,6\\
+GNRPA avec mémoire & 0 & 100\,\% & \textbf{9,22} & \textbf{21,9\,\%} & 1,6\\
+OR-Tools dynamique & 0 & 100\,\% & 9,22 & 21,9\,\% & 7,5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{GNRPA avec mémoire égale OR-Tools} : mieux sur 5 tournées, pareil sur 26, moins bien sur 5, pour 1,6\,s de calcul par journée contre 7,5\,s. L'avantage statique d'OR-Tools (2,8\,\%) disparaît quand on replanifie souvent.
+  \item \textbf{La mémoire aide} : GNRPA avec mémoire fait mieux que GNRPA sans mémoire sur 9 tournées, moins bien sur 5, pareil sur 22.
+  \item \textbf{Les gains dépendent de la taille} : 15,0\,\% sur les petites tournées, 29,2\,\% sur les moyennes, 21,4\,\% sur les grandes.
+  \item \textbf{GNRPA fait mieux que le livreur sur 89\,\% des tournées} ; sur les autres, le livreur est déjà proche du meilleur ordre possible.
+\end{itemize}
+
+\subsection{La valeur de l'information}
+En information parfaite, OR-Tools économise 45,6\,\% des kilomètres du livreur ; en ligne, le meilleur planificateur en économise 21,9\,\%. Environ la moitié du gain théorique vient donc de la connaissance des commandes futures. Prévoir les commandes à venir est la piste la plus prometteuse pour aller plus loin.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_carte.png}
+\caption{Tournée 13628\_805 (42 arrêts) : livreur réel 21,8\,km, GNRPA dynamique 15,1\,km, GNRPA en information parfaite 9,7\,km. Le carré noir est l'agence.}
+\label{fig:carte}
+\end{figure}
+
+\section{Discussion et limites}
+Les résultats comparent des ordres de passage dans un modèle simplifié : les gains en kilomètres sont des ordres de grandeur, pas des économies garanties sur le terrain.
+\begin{itemize}
+  \item \textbf{Distances à vol d'oiseau} : la vraie distance routière est plus longue et pas proportionnelle partout. Un distancier routier (OSRM) rendrait le modèle plus juste.
+  \item \textbf{Vitesse et service constants} : 12\,km/h et 6 minutes par arrêt pour tous les livreurs et toutes les heures. Le modèle rejoue pourtant bien les retards réels.
+  \item \textbf{Le livreur réel a d'autres contraintes} : pauses, colis volumineux, appels des clients, livraisons faites pendant la même journée. Son ordre n'est pas seulement un choix d'itinéraire.
+  \item \textbf{Commandes regroupées par adresse et créneau} : un arrêt est servi en une fois. Environ 4,5\,\% des adresses sont visitées plusieurs fois dans la journée dans les données réelles.
+  \item \textbf{Un seul livreur à la fois} : répartir les commandes entre les livreurs d'une même zone (tournées de véhicules) ouvrirait des gains plus importants.
+  \item \textbf{Budget de calcul limité} : 2 cœurs, 10 secondes par tournée. Le niveau 3 de GNRPA et des redémarrages en parallèle réduiraient probablement l'écart restant avec OR-Tools en information parfaite.
+  \item \textbf{Taille de l'échantillon} : 36 tournées sur 8\,832 possibles. Les écarts de l'ordre de 1\,\% entre GNRPA et OR-Tools sont dans le bruit ; les écarts avec le livreur et avec NRPA sans biais ne le sont pas.
+\end{itemize}
+
+\section{Conclusion et perspectives}
+Sur des tournées réelles, GNRPA respecte tous les créneaux et réduit d'environ 22\,\% les kilomètres d'un livreur qui découvre ses commandes au fil de la journée, au niveau d'OR-Tools et pour une fraction de son temps de calcul.
+
+Trois enseignements ressortent pour la recherche Monte Carlo. Le biais de la politique est décisif : sans lui, NRPA fait à peine mieux que le livreur, et chacun de ses trois termes corrige un défaut des autres. Les mécanismes du cours (redémarrages, mémorisation de la meilleure séquence, réutilisation de la politique comme dans PPAF) apportent chacun un gain mesurable. Enfin, en dynamique, la vitesse de GNRPA compte autant que sa qualité.
+
+Pistes pour aller plus loin :
+\begin{enumerate}
+  \item apprendre le biais au lieu de le régler à la main (Bias Weights Learning) ;
+  \item apprendre un a priori sur les tournées réelles des livreurs (Learning a Prior by Replaying Solutions) : les fréquences de transition observées dans des milliers de tournées comme biais initial ;
+  \item anticiper les commandes futures, qui pèsent environ la moitié du gain théorique : des playouts qui tirent aussi des commandes probables ;
+  \item plusieurs livreurs par zone, comme dans les applications de NRPA au routage de véhicules présentées en cours.
+\end{enumerate}
+
+\appendix
+\section{Code et reproduction}
+Le code est fourni dans l'archive du projet, avec les résultats bruts et le jeu de données.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Fichier & Rôle\\
+\midrule
+\texttt{instances.py} & Chargement et nettoyage de LaDe-P, construction des arrêts et des instances, tirage du banc d'essai\\
+\texttt{core.py} & Évaluation d'une tournée, playout, adaptation, NRPA et GNRPA (numba), redémarrages, recherche locale\\
+\texttt{baselines.py} & Heuristiques de référence et OR-Tools\\
+\texttt{dynamic.py} & Simulateur dynamique et planificateurs en ligne\\
+\texttt{bench.py}, \texttt{bench\_dyn.py} & Bancs d'essai statique et dynamique (\texttt{results.csv}, \texttt{results\_dynamic.csv})\\
+\texttt{figures.py} & Figures du rapport\\
+\texttt{data/} & Fichier LaDe-P de Jilin (parquet)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Pour reproduire : installer \texttt{pandas}, \texttt{pyarrow}, \texttt{numba}, \texttt{ortools} et \texttt{matplotlib}, puis lancer \texttt{python bench.py 0 36}, \texttt{python bench\_dyn.py 0 36} et \texttt{python figures.py}. Le banc d'essai complet prend environ 40 minutes sur 2 cœurs.
+
+\begin{thebibliography}{9}
+\bibitem{lade} L. Wu et al., \emph{LaDe: The First Comprehensive Last-mile Delivery Dataset from Industry}, 2023. Données : \url{https://huggingface.co/datasets/Cainiao-AI/LaDe-P}.
+\bibitem{rosin} C. D. Rosin, \emph{Nested Rollout Policy Adaptation for Monte Carlo Tree Search}, IJCAI 2011.
+\bibitem{tsptw} T. Cazenave, F. Teytaud, \emph{Application of the Nested Rollout Policy Adaptation Algorithm to the Traveling Salesman Problem with Time Windows}, LION 2012.
+\bibitem{gnrpa} T. Cazenave, \emph{Generalized Nested Rollout Policy Adaptation}, Monte Carlo Search Workshop, IJCAI 2020.
+\bibitem{cours} Supports du cours Monte Carlo Search : NRPA, TSPTW, GNRPA, redémarrages, PPAF.
+\bibitem{ortools} Google OR-Tools, solveur de routage, \url{https://developers.google.com/optimization}.
+\end{thebibliography}
+
+\end{document}

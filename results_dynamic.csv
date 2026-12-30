@@ -1,0 +1,325 @@
+route,classe,arrets,plan,methode,retards,km,replanifications,temps_s
+10363_813,S,14,réel,Livreur réel,0,4.0243,0,0
+10363_813,S,14,ouvert,PPV en ligne,0,3.9609,8,0.0
+10363_813,S,14,ouvert,OR-Tools dynamique (1 s),0,4.0068,8,2.07
+10363_813,S,14,ouvert,GNRPA dynamique (sans mémoire),0,4.0068,8,0.15
+10363_813,S,14,ouvert,GNRPA dynamique (avec mémoire),0,4.0068,8,0.12
+10363_813,S,14,fermé,PPV en ligne,0,3.9609,8,0.0
+10363_813,S,14,fermé,OR-Tools dynamique (1 s),0,3.9447,8,2.0
+10363_813,S,14,fermé,GNRPA dynamique (sans mémoire),0,3.9447,8,0.17
+10363_813,S,14,fermé,GNRPA dynamique (avec mémoire),0,3.9447,8,0.17
+7336_608,S,17,réel,Livreur réel,0,4.8314,0,0
+7336_608,S,17,ouvert,PPV en ligne,0,2.7743,7,0.0
+7336_608,S,17,ouvert,OR-Tools dynamique (1 s),0,2.9084,8,4.08
+7336_608,S,17,ouvert,GNRPA dynamique (sans mémoire),0,2.8461,7,0.34
+7336_608,S,17,ouvert,GNRPA dynamique (avec mémoire),0,2.8461,7,0.38
+7336_608,S,17,fermé,PPV en ligne,0,2.7743,7,0.0
+7336_608,S,17,fermé,OR-Tools dynamique (1 s),0,2.6488,7,3.0
+7336_608,S,17,fermé,GNRPA dynamique (sans mémoire),0,2.6488,7,0.3
+7336_608,S,17,fermé,GNRPA dynamique (avec mémoire),0,2.6488,7,0.3
+2119_919,S,14,réel,Livreur réel,0,4.2626,0,0
+2119_919,S,14,ouvert,PPV en ligne,0,2.8467,6,0.0
+2119_919,S,14,ouvert,OR-Tools dynamique (1 s),0,2.4962,6,2.0
+2119_919,S,14,ouvert,GNRPA dynamique (sans mémoire),0,2.4962,6,0.18
+2119_919,S,14,ouvert,GNRPA dynamique (avec mémoire),0,2.4962,6,0.18
+2119_919,S,14,fermé,PPV en ligne,0,2.8467,6,0.0
+2119_919,S,14,fermé,OR-Tools dynamique (1 s),0,2.7681,6,2.0
+2119_919,S,14,fermé,GNRPA dynamique (sans mémoire),0,2.7681,6,0.18
+2119_919,S,14,fermé,GNRPA dynamique (avec mémoire),0,2.7681,6,0.18
+13877_1014,S,12,réel,Livreur réel,0,5.6777,0,0
+13877_1014,S,12,ouvert,PPV en ligne,0,5.3465,5,0.0
+13877_1014,S,12,ouvert,OR-Tools dynamique (1 s),0,5.3465,5,2.0
+13877_1014,S,12,ouvert,GNRPA dynamique (sans mémoire),0,5.3465,5,0.17
+13877_1014,S,12,ouvert,GNRPA dynamique (avec mémoire),0,5.3465,5,0.18
+13877_1014,S,12,fermé,PPV en ligne,0,5.3465,5,0.0
+13877_1014,S,12,fermé,OR-Tools dynamique (1 s),0,5.0644,5,2.0
+13877_1014,S,12,fermé,GNRPA dynamique (sans mémoire),0,5.1909,5,0.26
+13877_1014,S,12,fermé,GNRPA dynamique (avec mémoire),0,5.0644,5,0.19
+12644_607,S,14,réel,Livreur réel,0,4.7915,0,0
+12644_607,S,14,ouvert,PPV en ligne,0,3.14,4,0.0
+12644_607,S,14,ouvert,OR-Tools dynamique (1 s),0,3.0241,4,2.0
+12644_607,S,14,ouvert,GNRPA dynamique (sans mémoire),0,3.0241,4,0.29
+12644_607,S,14,ouvert,GNRPA dynamique (avec mémoire),0,3.0241,4,0.29
+12644_607,S,14,fermé,PPV en ligne,0,3.14,4,0.0
+12644_607,S,14,fermé,OR-Tools dynamique (1 s),0,3.0241,4,2.0
+12644_607,S,14,fermé,GNRPA dynamique (sans mémoire),0,3.2369,4,0.3
+12644_607,S,14,fermé,GNRPA dynamique (avec mémoire),0,3.0741,4,0.4
+393_917,S,19,réel,Livreur réel,0,7.4544,0,0
+393_917,S,19,ouvert,PPV en ligne,0,5.7254,12,0.0
+393_917,S,19,ouvert,OR-Tools dynamique (1 s),0,6.3383,12,5.0
+393_917,S,19,ouvert,GNRPA dynamique (sans mémoire),0,6.3383,12,0.31
+393_917,S,19,ouvert,GNRPA dynamique (avec mémoire),0,6.3383,12,0.4
+393_917,S,19,fermé,PPV en ligne,0,5.7254,12,0.0
+393_917,S,19,fermé,OR-Tools dynamique (1 s),0,5.6032,12,5.01
+393_917,S,19,fermé,GNRPA dynamique (sans mémoire),0,5.5269,12,0.41
+393_917,S,19,fermé,GNRPA dynamique (avec mémoire),0,5.5269,12,0.31
+10779_730,S,14,réel,Livreur réel,0,8.1788,0,0
+10779_730,S,14,ouvert,PPV en ligne,0,7.0661,10,0.0
+10779_730,S,14,ouvert,OR-Tools dynamique (1 s),0,7.0661,10,3.0
+10779_730,S,14,ouvert,GNRPA dynamique (sans mémoire),0,7.0661,10,0.12
+10779_730,S,14,ouvert,GNRPA dynamique (avec mémoire),0,7.0661,10,0.12
+10779_730,S,14,fermé,PPV en ligne,0,7.0661,10,0.0
+10779_730,S,14,fermé,OR-Tools dynamique (1 s),0,7.054,10,3.0
+10779_730,S,14,fermé,GNRPA dynamique (sans mémoire),0,6.9212,10,0.12
+10779_730,S,14,fermé,GNRPA dynamique (avec mémoire),0,6.9212,10,0.12
+13385_712,S,18,réel,Livreur réel,0,4.8633,0,0
+13385_712,S,18,ouvert,PPV en ligne,0,4.7176,9,0.0
+13385_712,S,18,ouvert,OR-Tools dynamique (1 s),0,4.7432,9,4.01
+13385_712,S,18,ouvert,GNRPA dynamique (sans mémoire),0,4.8222,9,0.37
+13385_712,S,18,ouvert,GNRPA dynamique (avec mémoire),0,4.7432,9,0.38
+13385_712,S,18,fermé,PPV en ligne,0,4.7176,9,0.0
+13385_712,S,18,fermé,OR-Tools dynamique (1 s),0,4.649,9,4.01
+13385_712,S,18,fermé,GNRPA dynamique (sans mémoire),0,4.649,9,0.37
+13385_712,S,18,fermé,GNRPA dynamique (avec mémoire),0,4.649,9,0.45
+4459_1015,S,16,réel,Livreur réel,0,6.3775,0,0
+4459_1015,S,16,ouvert,PPV en ligne,0,4.3758,4,0.0
+4459_1015,S,16,ouvert,OR-Tools dynamique (1 s),0,3.6023,4,1.0
+4459_1015,S,16,ouvert,GNRPA dynamique (sans mémoire),0,3.6023,4,0.23
+4459_1015,S,16,ouvert,GNRPA dynamique (avec mémoire),0,3.6023,4,0.23
+4459_1015,S,16,fermé,PPV en ligne,0,4.3758,4,0.0
+4459_1015,S,16,fermé,OR-Tools dynamique (1 s),0,3.6525,4,1.0
+4459_1015,S,16,fermé,GNRPA dynamique (sans mémoire),0,3.6023,4,0.31
+4459_1015,S,16,fermé,GNRPA dynamique (avec mémoire),0,3.6023,4,0.24
+8327_531,S,16,réel,Livreur réel,0,4.8554,0,0
+8327_531,S,16,ouvert,PPV en ligne,0,3.8224,5,0.0
+8327_531,S,16,ouvert,OR-Tools dynamique (1 s),0,3.7467,5,1.0
+8327_531,S,16,ouvert,GNRPA dynamique (sans mémoire),0,3.7467,5,0.2
+8327_531,S,16,ouvert,GNRPA dynamique (avec mémoire),0,3.7467,5,0.2
+8327_531,S,16,fermé,PPV en ligne,0,3.8224,5,0.0
+8327_531,S,16,fermé,OR-Tools dynamique (1 s),0,3.7167,5,1.0
+8327_531,S,16,fermé,GNRPA dynamique (sans mémoire),0,3.7167,5,0.2
+8327_531,S,16,fermé,GNRPA dynamique (avec mémoire),0,3.7167,5,0.2
+10902_923,S,16,réel,Livreur réel,0,4.5593,0,0
+10902_923,S,16,ouvert,PPV en ligne,0,5.1652,11,0.0
+10902_923,S,16,ouvert,OR-Tools dynamique (1 s),0,5.5979,11,3.0
+10902_923,S,16,ouvert,GNRPA dynamique (sans mémoire),0,5.5979,11,0.1
+10902_923,S,16,ouvert,GNRPA dynamique (avec mémoire),0,5.5979,11,0.1
+10902_923,S,16,fermé,PPV en ligne,0,5.1652,11,0.0
+10902_923,S,16,fermé,OR-Tools dynamique (1 s),0,4.9296,11,3.0
+10902_923,S,16,fermé,GNRPA dynamique (sans mémoire),0,4.9296,11,0.1
+10902_923,S,16,fermé,GNRPA dynamique (avec mémoire),0,4.9296,11,0.1
+7180_822,S,20,réel,Livreur réel,0,5.5349,0,0
+7180_822,S,20,ouvert,PPV en ligne,0,6.7834,15,0.0
+7180_822,S,20,ouvert,OR-Tools dynamique (1 s),0,6.6372,15,5.01
+7180_822,S,20,ouvert,GNRPA dynamique (sans mémoire),0,6.6372,15,0.13
+7180_822,S,20,ouvert,GNRPA dynamique (avec mémoire),0,6.6372,15,0.13
+7180_822,S,20,fermé,PPV en ligne,0,6.7834,15,0.0
+7180_822,S,20,fermé,OR-Tools dynamique (1 s),0,6.2225,15,5.01
+7180_822,S,20,fermé,GNRPA dynamique (sans mémoire),0,6.2225,15,0.13
+7180_822,S,20,fermé,GNRPA dynamique (avec mémoire),0,6.2225,15,0.13
+2119_920,M,22,réel,Livreur réel,0,5.3738,0,0
+2119_920,M,22,ouvert,PPV en ligne,0,2.9385,7,0.0
+2119_920,M,22,ouvert,OR-Tools dynamique (1 s),0,2.7864,7,5.01
+2119_920,M,22,ouvert,GNRPA dynamique (sans mémoire),0,2.873,7,1.84
+2119_920,M,22,ouvert,GNRPA dynamique (avec mémoire),0,2.7864,7,2.19
+2119_920,M,22,fermé,PPV en ligne,0,2.9385,7,0.0
+2119_920,M,22,fermé,OR-Tools dynamique (1 s),0,3.9558,7,5.01
+2119_920,M,22,fermé,GNRPA dynamique (sans mémoire),0,4.2733,7,1.64
+2119_920,M,22,fermé,GNRPA dynamique (avec mémoire),0,4.2718,7,1.95
+10140_822,M,25,réel,Livreur réel,0,12.8599,0,0
+10140_822,M,25,ouvert,PPV en ligne,0,11.2177,12,0.0
+10140_822,M,25,ouvert,OR-Tools dynamique (1 s),0,8.2926,12,7.01
+10140_822,M,25,ouvert,GNRPA dynamique (sans mémoire),0,8.2926,12,1.86
+10140_822,M,25,ouvert,GNRPA dynamique (avec mémoire),0,8.2926,12,1.69
+10140_822,M,25,fermé,PPV en ligne,0,11.2177,12,0.0
+10140_822,M,25,fermé,OR-Tools dynamique (1 s),0,8.2926,12,7.01
+10140_822,M,25,fermé,GNRPA dynamique (sans mémoire),0,8.6248,12,1.67
+10140_822,M,25,fermé,GNRPA dynamique (avec mémoire),0,8.2926,12,1.35
+788_1004,M,23,réel,Livreur réel,0,10.6719,0,0
+788_1004,M,23,ouvert,PPV en ligne,0,8.4637,12,0.0
+788_1004,M,23,ouvert,OR-Tools dynamique (1 s),0,8.4602,12,4.01
+788_1004,M,23,ouvert,GNRPA dynamique (sans mémoire),0,8.4602,12,0.32
+788_1004,M,23,ouvert,GNRPA dynamique (avec mémoire),0,8.4602,12,0.32
+788_1004,M,23,fermé,PPV en ligne,0,8.4637,12,0.0
+788_1004,M,23,fermé,OR-Tools dynamique (1 s),0,8.5229,12,4.0
+788_1004,M,23,fermé,GNRPA dynamique (sans mémoire),0,8.5229,12,0.31
+788_1004,M,23,fermé,GNRPA dynamique (avec mémoire),0,8.5229,12,0.31
+11731_530,M,27,réel,Livreur réel,0,12.8035,0,0
+11731_530,M,27,ouvert,PPV en ligne,0,9.777,11,0.0
+11731_530,M,27,ouvert,OR-Tools dynamique (1 s),0,8.9144,11,3.0
+11731_530,M,27,ouvert,GNRPA dynamique (sans mémoire),0,8.5243,11,0.92
+11731_530,M,27,ouvert,GNRPA dynamique (avec mémoire),0,8.9144,11,0.88
+11731_530,M,27,fermé,PPV en ligne,0,9.777,11,0.0
+11731_530,M,27,fermé,OR-Tools dynamique (1 s),0,8.6325,11,3.0
+11731_530,M,27,fermé,GNRPA dynamique (sans mémoire),0,8.4472,11,0.92
+11731_530,M,27,fermé,GNRPA dynamique (avec mémoire),0,8.4472,11,0.91
+788_721,M,29,réel,Livreur réel,0,11.275,0,0
+788_721,M,29,ouvert,PPV en ligne,0,11.1865,15,0.0
+788_721,M,29,ouvert,OR-Tools dynamique (1 s),0,11.762,15,5.01
+788_721,M,29,ouvert,GNRPA dynamique (sans mémoire),0,11.762,15,1.25
+788_721,M,29,ouvert,GNRPA dynamique (avec mémoire),0,11.762,15,1.26
+788_721,M,29,fermé,PPV en ligne,0,11.1865,15,0.0
+788_721,M,29,fermé,OR-Tools dynamique (1 s),0,11.762,15,5.01
+788_721,M,29,fermé,GNRPA dynamique (sans mémoire),0,11.762,15,0.91
+788_721,M,29,fermé,GNRPA dynamique (avec mémoire),0,11.762,15,0.92
+682_922,M,26,réel,Livreur réel,0,10.6143,0,0
+682_922,M,26,ouvert,PPV en ligne,0,8.0796,14,0.0
+682_922,M,26,ouvert,OR-Tools dynamique (1 s),0,7.2357,14,7.01
+682_922,M,26,ouvert,GNRPA dynamique (sans mémoire),0,7.3686,14,1.69
+682_922,M,26,ouvert,GNRPA dynamique (avec mémoire),0,7.2669,14,1.58
+682_922,M,26,fermé,PPV en ligne,0,8.0796,14,0.0
+682_922,M,26,fermé,OR-Tools dynamique (1 s),0,8.6671,14,7.01
+682_922,M,26,fermé,GNRPA dynamique (sans mémoire),0,8.6671,14,1.25
+682_922,M,26,fermé,GNRPA dynamique (avec mémoire),0,8.6671,14,1.13
+10902_812,M,28,réel,Livreur réel,0,8.6807,0,0
+10902_812,M,28,ouvert,PPV en ligne,0,8.2737,17,0.0
+10902_812,M,28,ouvert,OR-Tools dynamique (1 s),0,8.1588,16,7.08
+10902_812,M,28,ouvert,GNRPA dynamique (sans mémoire),0,8.1588,16,1.16
+10902_812,M,28,ouvert,GNRPA dynamique (avec mémoire),0,8.1588,16,1.14
+10902_812,M,28,fermé,PPV en ligne,0,8.2737,17,0.0
+10902_812,M,28,fermé,OR-Tools dynamique (1 s),0,6.6361,17,8.01
+10902_812,M,28,fermé,GNRPA dynamique (sans mémoire),0,7.4546,16,0.88
+10902_812,M,28,fermé,GNRPA dynamique (avec mémoire),0,7.4451,16,0.97
+3591_1026,M,33,réel,Livreur réel,0,12.0194,0,0
+3591_1026,M,33,ouvert,PPV en ligne,0,7.66,15,0.0
+3591_1026,M,33,ouvert,OR-Tools dynamique (1 s),0,7.3644,16,7.08
+3591_1026,M,33,ouvert,GNRPA dynamique (sans mémoire),0,7.3385,16,2.2
+3591_1026,M,33,ouvert,GNRPA dynamique (avec mémoire),0,7.3644,16,1.6
+3591_1026,M,33,fermé,PPV en ligne,0,7.66,15,0.0
+3591_1026,M,33,fermé,OR-Tools dynamique (1 s),0,7.873,15,8.01
+3591_1026,M,33,fermé,GNRPA dynamique (sans mémoire),0,8.0889,15,1.68
+3591_1026,M,33,fermé,GNRPA dynamique (avec mémoire),0,7.8825,15,1.58
+10538_615,M,28,réel,Livreur réel,0,14.3016,0,0
+10538_615,M,28,ouvert,PPV en ligne,0,12.4145,13,0.0
+10538_615,M,28,ouvert,OR-Tools dynamique (1 s),0,12.3203,14,8.01
+10538_615,M,28,ouvert,GNRPA dynamique (sans mémoire),0,12.3203,14,1.14
+10538_615,M,28,ouvert,GNRPA dynamique (avec mémoire),0,12.3203,14,1.14
+10538_615,M,28,fermé,PPV en ligne,0,12.4145,13,0.0
+10538_615,M,28,fermé,OR-Tools dynamique (1 s),0,11.5871,14,8.01
+10538_615,M,28,fermé,GNRPA dynamique (sans mémoire),0,11.5871,14,1.24
+10538_615,M,28,fermé,GNRPA dynamique (avec mémoire),0,11.3812,14,1.24
+788_611,M,29,réel,Livreur réel,0,14.1922,0,0
+788_611,M,29,ouvert,PPV en ligne,0,8.8129,14,0.0
+788_611,M,29,ouvert,OR-Tools dynamique (1 s),0,8.7197,14,8.01
+788_611,M,29,ouvert,GNRPA dynamique (sans mémoire),0,9.4744,14,1.74
+788_611,M,29,ouvert,GNRPA dynamique (avec mémoire),0,9.5127,14,1.74
+788_611,M,29,fermé,PPV en ligne,0,8.8129,14,0.0
+788_611,M,29,fermé,OR-Tools dynamique (1 s),0,8.7197,14,8.01
+788_611,M,29,fermé,GNRPA dynamique (sans mémoire),0,11.7567,13,1.58
+788_611,M,29,fermé,GNRPA dynamique (avec mémoire),0,11.7567,13,1.59
+6550_712,M,31,réel,Livreur réel,0,16.4161,0,0
+6550_712,M,31,ouvert,PPV en ligne,0,10.1357,14,0.0
+6550_712,M,31,ouvert,OR-Tools dynamique (1 s),0,9.6774,14,8.01
+6550_712,M,31,ouvert,GNRPA dynamique (sans mémoire),0,9.9942,14,2.03
+6550_712,M,31,ouvert,GNRPA dynamique (avec mémoire),0,9.5478,14,2.0
+6550_712,M,31,fermé,PPV en ligne,0,10.1357,14,0.0
+6550_712,M,31,fermé,OR-Tools dynamique (1 s),0,12.7549,14,8.01
+6550_712,M,31,fermé,GNRPA dynamique (sans mémoire),0,11.4968,14,2.03
+6550_712,M,31,fermé,GNRPA dynamique (avec mémoire),0,11.4968,14,2.04
+10101_603,M,34,réel,Livreur réel,0,15.2953,0,0
+10101_603,M,34,ouvert,PPV en ligne,3,8.6296,8,0.0
+10101_603,M,34,ouvert,OR-Tools dynamique (1 s),0,6.4999,8,7.01
+10101_603,M,34,ouvert,GNRPA dynamique (sans mémoire),0,8.0326,8,4.86
+10101_603,M,34,ouvert,GNRPA dynamique (avec mémoire),0,6.8606,8,5.89
+10101_603,M,34,fermé,PPV en ligne,3,8.6296,8,0.0
+10101_603,M,34,fermé,OR-Tools dynamique (1 s),0,6.4244,8,7.01
+10101_603,M,34,fermé,GNRPA dynamique (sans mémoire),0,7.8709,8,6.01
+10101_603,M,34,fermé,GNRPA dynamique (avec mémoire),0,6.4349,8,4.84
+7635_613,L,39,réel,Livreur réel,0,15.0179,0,0
+7635_613,L,39,ouvert,PPV en ligne,0,12.2228,20,0.0
+7635_613,L,39,ouvert,OR-Tools dynamique (1 s),0,11.6906,20,10.01
+7635_613,L,39,ouvert,GNRPA dynamique (sans mémoire),0,11.4078,20,1.65
+7635_613,L,39,ouvert,GNRPA dynamique (avec mémoire),0,11.6906,20,1.65
+7635_613,L,39,fermé,PPV en ligne,0,12.2228,20,0.0
+7635_613,L,39,fermé,OR-Tools dynamique (1 s),0,11.6581,19,9.01
+7635_613,L,39,fermé,GNRPA dynamique (sans mémoire),0,12.3984,20,2.16
+7635_613,L,39,fermé,GNRPA dynamique (avec mémoire),0,12.3984,20,1.74
+5969_701,L,45,réel,Livreur réel,0,22.8271,0,0
+5969_701,L,45,ouvert,PPV en ligne,1,18.2633,25,0.0
+5969_701,L,45,ouvert,OR-Tools dynamique (1 s),0,18.9007,23,11.01
+5969_701,L,45,ouvert,GNRPA dynamique (sans mémoire),0,20.2439,24,2.94
+5969_701,L,45,ouvert,GNRPA dynamique (avec mémoire),0,19.4132,23,3.21
+5969_701,L,45,fermé,PPV en ligne,1,18.2633,25,0.0
+5969_701,L,45,fermé,OR-Tools dynamique (1 s),0,19.6066,24,12.01
+5969_701,L,45,fermé,GNRPA dynamique (sans mémoire),0,18.7883,24,3.2
+5969_701,L,45,fermé,GNRPA dynamique (avec mémoire),0,18.6416,24,3.61
+5591_712,L,38,réel,Livreur réel,0,9.3605,0,0
+5591_712,L,38,ouvert,PPV en ligne,0,5.959,18,0.0
+5591_712,L,38,ouvert,OR-Tools dynamique (1 s),0,4.9031,18,15.02
+5591_712,L,38,ouvert,GNRPA dynamique (sans mémoire),0,6.3898,16,4.11
+5591_712,L,38,ouvert,GNRPA dynamique (avec mémoire),0,4.9031,18,3.98
+5591_712,L,38,fermé,PPV en ligne,0,5.959,18,0.0
+5591_712,L,38,fermé,OR-Tools dynamique (1 s),0,6.503,17,15.02
+5591_712,L,38,fermé,GNRPA dynamique (sans mémoire),0,6.2272,17,5.17
+5591_712,L,38,fermé,GNRPA dynamique (avec mémoire),0,6.2272,17,5.31
+9972_901,L,50,réel,Livreur réel,0,35.9837,0,0
+9972_901,L,50,ouvert,PPV en ligne,1,28.3156,30,0.0
+9972_901,L,50,ouvert,OR-Tools dynamique (1 s),0,26.1264,30,22.03
+9972_901,L,50,ouvert,GNRPA dynamique (sans mémoire),0,24.7181,32,7.59
+9972_901,L,50,ouvert,GNRPA dynamique (avec mémoire),0,25.9458,32,5.56
+9972_901,L,50,fermé,PPV en ligne,1,28.3156,30,0.0
+9972_901,L,50,fermé,OR-Tools dynamique (1 s),0,25.7096,30,22.03
+9972_901,L,50,fermé,GNRPA dynamique (sans mémoire),0,25.8952,30,4.01
+9972_901,L,50,fermé,GNRPA dynamique (avec mémoire),0,25.439,30,4.3
+2723_828,L,37,réel,Livreur réel,0,15.0985,0,0
+2723_828,L,37,ouvert,PPV en ligne,0,12.6503,20,0.0
+2723_828,L,37,ouvert,OR-Tools dynamique (1 s),0,12.4025,21,9.06
+2723_828,L,37,ouvert,GNRPA dynamique (sans mémoire),0,12.4025,21,1.47
+2723_828,L,37,ouvert,GNRPA dynamique (avec mémoire),0,12.4025,21,1.45
+2723_828,L,37,fermé,PPV en ligne,0,12.6503,20,0.0
+2723_828,L,37,fermé,OR-Tools dynamique (1 s),0,12.0236,21,9.01
+2723_828,L,37,fermé,GNRPA dynamique (sans mémoire),0,12.1429,21,1.51
+2723_828,L,37,fermé,GNRPA dynamique (avec mémoire),0,12.1429,21,1.5
+4165_731,L,38,réel,Livreur réel,0,20.1475,0,0
+4165_731,L,38,ouvert,PPV en ligne,0,15.1701,23,0.0
+4165_731,L,38,ouvert,OR-Tools dynamique (1 s),0,14.5487,21,13.08
+4165_731,L,38,ouvert,GNRPA dynamique (sans mémoire),0,14.5487,21,1.15
+4165_731,L,38,ouvert,GNRPA dynamique (avec mémoire),0,14.5487,21,1.12
+4165_731,L,38,fermé,PPV en ligne,0,15.1701,23,0.0
+4165_731,L,38,fermé,OR-Tools dynamique (1 s),0,16.3318,23,15.02
+4165_731,L,38,fermé,GNRPA dynamique (sans mémoire),0,15.5073,24,1.27
+4165_731,L,38,fermé,GNRPA dynamique (avec mémoire),0,15.5073,24,1.28
+13628_805,L,42,réel,Livreur réel,0,21.7733,0,0
+13628_805,L,42,ouvert,PPV en ligne,0,16.3648,26,0.0
+13628_805,L,42,ouvert,OR-Tools dynamique (1 s),0,15.0732,26,9.01
+13628_805,L,42,ouvert,GNRPA dynamique (sans mémoire),0,15.1008,26,2.45
+13628_805,L,42,ouvert,GNRPA dynamique (avec mémoire),0,15.1008,26,2.45
+13628_805,L,42,fermé,PPV en ligne,0,16.3648,26,0.0
+13628_805,L,42,fermé,OR-Tools dynamique (1 s),0,16.6439,26,9.01
+13628_805,L,42,fermé,GNRPA dynamique (sans mémoire),0,16.6413,26,2.4
+13628_805,L,42,fermé,GNRPA dynamique (avec mémoire),0,17.035,26,2.5
+2738_1015,L,36,réel,Livreur réel,0,9.9327,0,0
+2738_1015,L,36,ouvert,PPV en ligne,0,11.0908,23,0.0
+2738_1015,L,36,ouvert,OR-Tools dynamique (1 s),0,11.0225,23,11.01
+2738_1015,L,36,ouvert,GNRPA dynamique (sans mémoire),0,11.0225,23,0.57
+2738_1015,L,36,ouvert,GNRPA dynamique (avec mémoire),0,11.0225,23,0.57
+2738_1015,L,36,fermé,PPV en ligne,0,11.0908,23,0.0
+2738_1015,L,36,fermé,OR-Tools dynamique (1 s),0,11.8227,23,11.01
+2738_1015,L,36,fermé,GNRPA dynamique (sans mémoire),0,11.8227,23,0.57
+2738_1015,L,36,fermé,GNRPA dynamique (avec mémoire),0,11.8227,23,0.57
+4165_1013,L,41,réel,Livreur réel,0,21.9422,0,0
+4165_1013,L,41,ouvert,PPV en ligne,0,15.6292,29,0.0
+4165_1013,L,41,ouvert,OR-Tools dynamique (1 s),0,16.423,29,14.02
+4165_1013,L,41,ouvert,GNRPA dynamique (sans mémoire),0,16.423,29,1.28
+4165_1013,L,41,ouvert,GNRPA dynamique (avec mémoire),0,16.423,29,1.27
+4165_1013,L,41,fermé,PPV en ligne,0,15.6292,29,0.0
+4165_1013,L,41,fermé,OR-Tools dynamique (1 s),0,15.1502,29,14.01
+4165_1013,L,41,fermé,GNRPA dynamique (sans mémoire),0,15.9685,27,0.96
+4165_1013,L,41,fermé,GNRPA dynamique (avec mémoire),0,15.9685,27,0.96
+8009_606,L,41,réel,Livreur réel,0,7.7112,0,0
+8009_606,L,41,ouvert,PPV en ligne,0,6.4458,18,0.0
+8009_606,L,41,ouvert,OR-Tools dynamique (1 s),0,5.5417,18,15.02
+8009_606,L,41,ouvert,GNRPA dynamique (sans mémoire),0,5.7617,18,3.86
+8009_606,L,41,ouvert,GNRPA dynamique (avec mémoire),0,5.2517,20,3.9
+8009_606,L,41,fermé,PPV en ligne,0,6.4458,18,0.0
+8009_606,L,41,fermé,OR-Tools dynamique (1 s),0,5.8401,18,15.02
+8009_606,L,41,fermé,GNRPA dynamique (sans mémoire),0,5.8475,18,3.86
+8009_606,L,41,fermé,GNRPA dynamique (avec mémoire),0,5.8444,18,4.43
+6550_608,L,42,réel,Livreur réel,0,12.3313,0,0
+6550_608,L,42,ouvert,PPV en ligne,0,11.8508,27,0.0
+6550_608,L,42,ouvert,OR-Tools dynamique (1 s),0,11.1573,27,13.02
+6550_608,L,42,ouvert,GNRPA dynamique (sans mémoire),0,11.1573,27,1.49
+6550_608,L,42,ouvert,GNRPA dynamique (avec mémoire),0,11.1573,27,1.49
+6550_608,L,42,fermé,PPV en ligne,0,11.8508,27,0.0
+6550_608,L,42,fermé,OR-Tools dynamique (1 s),0,12.2352,28,15.02
+6550_608,L,42,fermé,GNRPA dynamique (sans mémoire),0,12.2352,28,2.25
+6550_608,L,42,fermé,GNRPA dynamique (avec mémoire),0,12.2352,28,2.26
+9972_923,L,47,réel,Livreur réel,0,31.1436,0,0
+9972_923,L,47,ouvert,PPV en ligne,2,27.6907,25,0.0
+9972_923,L,47,ouvert,OR-Tools dynamique (1 s),0,28.3006,25,17.02
+9972_923,L,47,ouvert,GNRPA dynamique (sans mémoire),0,29.2608,25,6.01
+9972_923,L,47,ouvert,GNRPA dynamique (avec mémoire),0,27.5113,25,5.43
+9972_923,L,47,fermé,PPV en ligne,2,27.6907,25,0.0
+9972_923,L,47,fermé,OR-Tools dynamique (1 s),0,24.3913,25,16.02
+9972_923,L,47,fermé,GNRPA dynamique (sans mémoire),0,25.5674,24,6.24
+9972_923,L,47,fermé,GNRPA dynamique (avec mémoire),0,25.0729,25,6.62
